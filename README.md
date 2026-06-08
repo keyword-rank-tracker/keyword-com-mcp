@@ -25,7 +25,7 @@ No CSV exports. No dashboard hopping. No hallucinated search volumes — every m
 
 ## What it can do
 
-The server exposes the full Keyword.com surface across four areas:
+The server exposes **66 tools** across four areas. Read tools run silently; write tools prompt for your approval before firing.
 
 ### 📊 Rank tracking & projects
 Create and manage projects, add/update/move/delete tracked keywords, pull ranking history, weekly gainers & losers, keyword-level metrics, and tag/group organization. Export any slice to a signed CSV URL.
@@ -33,8 +33,8 @@ Create and manage projects, add/update/move/delete tracked keywords, pull rankin
 ### 🔍 SERP intelligence
 Share of voice, visibility and visibility drivers, ranking distribution trends, top pages, emerging pages, estimated traffic, SERP feature presence, search-intent classification, anomalies, movers windows, and head-to-head competitor comparison.
 
-### 🤖 AI search visibility (AIV)
-Track how your brand shows up in AI answers — list AI-visibility domains, pull visibility metrics, citations, sentiment, and the search terms driving AI mentions.
+### 🤖 AI Visibility (AIV)
+Track how your brand shows up across LLM engines — **ChatGPT, Perplexity, Gemini, and AI Overviews** — with visibility metrics, citations, sentiment, mentions, and the prompts driving them.
 
 ### 💡 Keyword research
 Grounded suggestions with **real** search volumes — related keywords from a seed, competitor keyword gaps from a domain, and "what am I missing?" pulled from your connected Google Search Console data.
@@ -45,31 +45,44 @@ Grounded suggestions with **real** search volumes — related keywords from a se
 
 ## Install
 
-The Keyword.com MCP is a **hosted connector** — there's nothing to download or run. You connect your AI client to the endpoint and sign in with your Keyword.com account (OAuth); your data stays behind your own login.
+The Keyword.com MCP is a **hosted server** — there's nothing to download, run, or update. Point your AI client at the endpoint and OAuth handles the rest on first use. Setup takes under two minutes.
 
-**Endpoint:**
+**Server URL (all clients):**
 ```
-https://mcp.keyword.com   <!-- TODO: confirm the real connector URL -->
+https://app.keyword.com/mcp
 ```
-
-### Claude (Desktop & Web)
-
-1. Open **Settings → Connectors → Add custom connector**.
-2. Paste the endpoint URL above.
-3. Click **Connect** and authorize with your Keyword.com account.
+Transport: Streamable HTTP · Auth: OAuth 2.0 (browser consent — no API key to copy or paste).
 
 ### Claude Code
 
 ```bash
-claude mcp add --transport http keyword-com https://mcp.keyword.com
+claude mcp add --transport http keyword-com https://app.keyword.com/mcp
 ```
-Then run any Keyword.com prompt — you'll be guided through the OAuth sign-in on first use.
+The next time you start `claude`, a browser opens for OAuth consent on the first tool call.
 
-### Cursor / Windsurf / other MCP clients
+### Codex
 
-Add a remote (HTTP/SSE) MCP server pointing at the endpoint above and complete the OAuth flow when prompted.
+```bash
+codex mcp add keyword --url https://app.keyword.com/mcp
+```
 
-> **Requires:** a Keyword.com account. No API key to copy-paste — authorization happens through OAuth on connect.
+### Cursor
+
+Add to `~/.cursor/mcp.json`, then restart Cursor:
+
+```json
+{
+  "mcpServers": {
+    "keyword-com": {
+      "url": "https://app.keyword.com/mcp"
+    }
+  }
+}
+```
+
+Any other [MCP-compatible client](https://modelcontextprotocol.io/clients) can connect by pointing at the same URL with OAuth.
+
+> **Requires:** an active Keyword.com account. The MCP is included with every plan, including the 14-day free trial.
 
 ---
 
@@ -126,9 +139,10 @@ The model never guesses metrics — search volumes, CPCs, ranks, and SERP featur
 ## Links
 
 - 🌐 [Keyword.com](https://keyword.com)
+- 📚 [Official MCP docs](https://keyword.com/docs/mcp/)
 - 📖 [Model Context Protocol](https://modelcontextprotocol.io)
 - 🛠️ [Tool reference](docs/TOOLS.md) · [Examples](docs/EXAMPLES.md)
-- 💬 Issues & feature requests → [open an issue](../../issues)
+- 💬 Support → [support@keyword.com](mailto:support@keyword.com) · Issues → [open an issue](../../issues)
 
 ---
 
