@@ -25,7 +25,7 @@ No CSV exports. No dashboard hopping. No hallucinated search volumes — every m
 
 ## What it can do
 
-The server exposes **66 tools** across four areas. Read tools run silently; write tools prompt for your approval before firing.
+The server exposes **67 tools** across four areas. Read tools run silently; write tools prompt for your approval before firing.
 
 ### 📊 Rank tracking & projects
 Create and manage projects, add/update/move/delete tracked keywords, pull ranking history, weekly gainers & losers, keyword-level metrics, and tag/group organization. Export any slice to a signed CSV URL.

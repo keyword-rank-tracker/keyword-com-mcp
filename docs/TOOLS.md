@@ -1,6 +1,6 @@
 # Tool Reference
 
-The Keyword.com MCP exposes **66 tools**, grouped by purpose below — mirroring the [official docs](https://keyword.com/docs/mcp/). Each tool's name is the literal value your AI passes to `tools/call`.
+The Keyword.com MCP exposes **67 tools**, grouped by purpose below — mirroring the [official docs](https://keyword.com/docs/mcp/). Each tool's name is the literal value your AI passes to `tools/call`.
 
 Read tools run silently. Tools marked **write** prompt for OAuth-scoped consent on first use; *destructive* ones cannot be undone via the MCP and should be confirmed before firing.
 
@@ -133,3 +133,4 @@ Read tools run silently. Tools marked **write** prompt for OAuth-scoped consent 
 | Tool | Purpose |
 |---|---|
 | `submit_feedback` | Send feedback to the team when a tool falls short or you have an idea. |
+| `contact_us` | Forward a contact-us message to the Keyword.com team — the same surface as the in-app "Contact us" / "Custom plan" dialog. Use when the user wants to talk to sales, request custom pricing, or ask about AIV credit bundles. **write** |
